@@ -1,0 +1,32 @@
+services:
+      mysql:
+        image: mysql:8.0
+
+        environment: 
+          MYSQL_ROOT_PASSWORD: pass@123
+          MYSQL_DATABASE: service_a
+
+        healthcheck:
+          test: ["CMD","mysqladmin","ping", "-h","localhost","-ppass@123"]
+          interval: 10s
+          timeout: 5s
+          retries: 10
+
+        ports:
+        - "3309:3306"
+
+        # volumes:
+        #   - mysql-data:/var/lib/mysql
+
+      service-a:
+        image: service-a
+
+        ports:
+        - "9696:9696"
+
+        depends_on:
+          mysql:
+            condition: service_healthy
+
+      # volumes:
+      #   mysql-data:
