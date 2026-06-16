@@ -15,8 +15,8 @@ services:
         ports:
         - "3309:3306"
 
-        # volumes:
-        #   - mysql-data:/var/lib/mysql
+        volumes:
+        - mysql-data:/var/lib/mysql
 
       service-a:
         image: service-a
@@ -29,6 +29,6 @@ services:
             condition: service_healthy
 
         volumes:
-          - uploads-data:/app/uloads
+          - .uploads:/app/uploads
 volumes:
-  uploads-data:
+  mysql-data:
